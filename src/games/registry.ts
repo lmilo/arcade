@@ -1,4 +1,5 @@
 import type { Game, Emit } from '../engine/Game'
+import type { Game3D } from '../engine/Game3D'
 import type { BoardSize, GameMeta } from '../engine/types'
 import { Snake } from './snake/Snake'
 import { Tetris } from './tetris/Tetris'
@@ -21,7 +22,7 @@ import { Frogger } from './frogger/Frogger'
 import { Defense } from './defense/Defense'
 import { LightsOut } from './lightsout/LightsOut'
 
-export interface GameEntry {
+interface BaseEntry {
   meta: GameMeta
   /** Tamaños de tablero disponibles. Si se omite, el shell no muestra selector. */
   sizes?: BoardSize[]
@@ -29,8 +30,25 @@ export interface GameEntry {
   defaultSize?: BoardSize
   /** Etiquetas a medida para el selector (por defecto Pequeño/Normal/Grande). */
   sizeLabels?: Record<BoardSize, string>
+}
+
+/** Juego 2D: dibuja en canvas 2D vía el `Renderer`. Caso por defecto (sin `render`). */
+export interface Game2DEntry extends BaseEntry {
+  render?: '2d'
   create: (emit: Emit, size: BoardSize) => Game
 }
+
+/**
+ * Juego 3D: recibe el `<canvas>` crudo para montar un WebGLRenderer. `load` usa import()
+ * dinámico, lo que hace que Three.js y el código del juego queden en un chunk aparte
+ * (lazy): no engordan el bundle de los juegos 2D.
+ */
+export interface Game3DEntry extends BaseEntry {
+  render: '3d'
+  load: () => Promise<(emit: Emit, size: BoardSize, canvas: HTMLCanvasElement) => Game3D>
+}
+
+export type GameEntry = Game2DEntry | Game3DEntry
 
 const ALL_SIZES: BoardSize[] = ['small', 'normal', 'large']
 
@@ -39,6 +57,58 @@ const ALL_SIZES: BoardSize[] = ['small', 'normal', 'large']
  * que el GameHost usa para instanciar el juego. Añadir un juego = añadir una entrada.
  */
 export const GAMES: GameEntry[] = [
+  // —— Juegos 3D (Three.js / WebGL, carga diferida) ——
+  {
+    meta: {
+      id: 'crossy3d',
+      name: 'Cruce 3D',
+      emoji: '🐔',
+      tagline: 'Crossy Road en 3D: cruza sin que te atropellen',
+      controls: 'Flechas / WASD / swipe para saltar',
+      help: {
+        rules: 'Avanzas casilla a casilla por un mundo 3D infinito de césped, carreteras y ríos. En la carretera te atropellan los autos; en el río tienes que ir saltando sobre los troncos, porque el agua te ahoga.',
+        howTo: 'Salta con las flechas, WASD o swipe: arriba avanza, abajo retrocede, izquierda/derecha te mueves de lado. Sobre un tronco te arrastras con la corriente: salta a tiempo al siguiente tronco o a la orilla antes de salirte de la pantalla.',
+        win: 'No tiene final: la puntuación es la distancia (filas) que logras avanzar. Cuanto más lejos, más rápido el tráfico.',
+        lose: 'Pierdes si te atropella un auto, si caes al agua sin tronco o si el tronco te arrastra fuera del río.',
+      },
+    },
+    render: '3d',
+    load: () => import('./crossy3d/Crossy3D').then((m) => (emit, _size, canvas) => new m.Crossy3D(emit, canvas)),
+  },
+  {
+    meta: {
+      id: 'tank3d',
+      name: 'Tanque 3D',
+      emoji: '🛡️',
+      tagline: 'Battlezone: duelo de tanques en primera persona',
+      controls: '← → girar · ↑ ↓ avanzar · Espacio disparar',
+      help: {
+        rules: 'Pilotas un tanque en primera persona dentro de una arena con rejilla neón. Tanques enemigos aparecen por los bordes y se acercan para dispararte; tú debes destruirlos antes.',
+        howTo: 'Gira con ← → (o A/D), avanza y retrocede con ↑ ↓ (o W/S) y dispara con Espacio. En táctil: toca la izquierda/derecha de la pantalla para girar, la mitad superior para avanzar, y toca para disparar. Las pirámides bloquean tus disparos y tu paso: úsalas de cobertura.',
+        win: 'No tiene final: suma un punto por cada tanque destruido. Cuantos más derribas, más rápido y numerosos aparecen.',
+        lose: 'Empiezas con 3 vidas (los pips arriba a la izquierda): pierdes una si un disparo enemigo te alcanza o un tanque te embiste. Sin vidas, fin del juego.',
+      },
+    },
+    render: '3d',
+    load: () => import('./tank3d/Tank3D').then((m) => (emit, _size, canvas) => new m.Tank3D(emit, canvas)),
+  },
+  {
+    meta: {
+      id: 'rail3d',
+      name: 'Rail Shooter 3D',
+      emoji: '🚀',
+      tagline: 'Star Fox: vuela, esquiva y dispara',
+      controls: 'Flechas / WASD / arrastrar para mover · Espacio disparar',
+      help: {
+        rules: 'Tu nave avanza sola hacia el fondo. Enemigos (rojos) y asteroides se acercan: dispara a los enemigos para sumar puntos y esquiva los asteroides, que no se destruyen.',
+        howTo: 'Mueve la nave en el plano con las flechas, WASD o arrastrando el dedo/ratón, y dispara con Espacio o tocando. La velocidad sube con el tiempo, así que cada vez llegan más rápido.',
+        win: 'No tiene final: sumas puntos por sobrevivir y por cada enemigo derribado. El reto es aguantar lo máximo posible.',
+        lose: 'Tienes 3 de escudo (los pips arriba a la izquierda): pierdes uno cada vez que un enemigo o asteroide choca contigo. Sin escudo, fin del juego.',
+      },
+    },
+    render: '3d',
+    load: () => import('./railshooter3d/RailShooter3D').then((m) => (emit, _size, canvas) => new m.RailShooter3D(emit, canvas)),
+  },
   {
     meta: {
       id: 'snake',
