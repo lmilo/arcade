@@ -12,26 +12,24 @@ export function Leaderboard() {
   const { id } = useParams()
   const entry = id ? getGame(id) : undefined
   const { session } = useSession()
-  const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading')
-  const [data, setData] = useState<LeaderboardData | null>(null)
+  // El resultado guarda el id que lo originó: si cambia el juego, el estado derivado vuelve
+  // a 'loading' sin llamar setState de forma síncrona dentro del efecto.
+  const [result, setResult] = useState<{ id: string; data: LeaderboardData | null } | null>(null)
 
   useEffect(() => {
     if (!id) return
     let alive = true
-    setStatus('loading')
     fetchLeaderboard(id).then((d) => {
-      if (!alive) return
-      if (d) {
-        setData(d)
-        setStatus('ok')
-      } else {
-        setStatus('error')
-      }
+      if (alive) setResult({ id, data: d })
     })
     return () => {
       alive = false
     }
   }, [id])
+
+  const current = result && result.id === id ? result : null
+  const data = current?.data ?? null
+  const status: 'loading' | 'ok' | 'error' = !current ? 'loading' : current.data ? 'ok' : 'error'
 
   const youInTop = data?.entries.some((e) => e.isYou) ?? false
 

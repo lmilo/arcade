@@ -21,15 +21,13 @@ export function Profile() {
   const [authMsg, setAuthMsg] = useState<string | null>(null)
   const [msgType, setMsgType] = useState<'error' | 'info'>('error')
   const [busy, setBusy] = useState(false)
-  const [needsName, setNeedsName] = useState(false)
+  const [pendingName, setNeedsName] = useState(false)
+  const needsName = !!session && pendingName
 
   // Al iniciar sesión: trae el perfil. Si el nombre sigue siendo el placeholder,
   // hay que elegir identidad (una vez); si ya está elegido, se refleja localmente.
   useEffect(() => {
-    if (!session) {
-      setNeedsName(false)
-      return
-    }
+    if (!session) return
     fetchMyProfile().then((cloud) => {
       const cur = cloud ?? { name: '', avatar: '🕹️', nameSet: false }
       const pending = !cur.nameSet
