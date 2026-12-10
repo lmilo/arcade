@@ -325,7 +325,7 @@ interface LineMoveResult {
 }
 
 /** Compacta y fusiona una línea hacia el índice 0, devolviendo el resultado y los movimientos. */
-function lineMove(vals: number[]): LineMoveResult {
+export function lineMove(vals: number[]): LineMoveResult {
   const nonzero = vals.map((v, i) => ({ v, i })).filter((o) => o.v !== 0)
   const result = Array<number>(vals.length).fill(0)
   const moves: { fromIndex: number; toIndex: number; merge: boolean }[] = []
