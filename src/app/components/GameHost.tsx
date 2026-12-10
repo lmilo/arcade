@@ -132,8 +132,12 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
       game.init()
 
       const fit = () => {
+        // El canvas debe caber en el área útil: se descuenta el padding del contenedor.
         const rect = wrap.getBoundingClientRect()
-        fitFn(rect.width, rect.height)
+        const cs = getComputedStyle(wrap)
+        const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+        const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+        fitFn(rect.width - padX, rect.height - padY)
       }
       fit()
       window.addEventListener('resize', fit)
