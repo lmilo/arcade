@@ -36,7 +36,7 @@ interface Power {
   life: number
 }
 
-export class Pong extends Game {
+export class Paletas extends Game {
   readonly width = W
   readonly height = H
 

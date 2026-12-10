@@ -25,7 +25,7 @@ interface Pipe {
   passed: boolean
 }
 
-export class Flappy extends Game {
+export class Aleteo extends Game {
   readonly width = W
   readonly height = H
 

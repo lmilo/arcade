@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { LEGACY_IDS } from '../../data/legacyIds'
 import { getGame } from '../../games/registry'
 import { fetchLeaderboard } from '../../data/leaderboard'
 import type { Leaderboard as LeaderboardData } from '../../data/leaderboard'
@@ -32,6 +33,8 @@ export function Leaderboard() {
   const status: 'loading' | 'ok' | 'error' = !current ? 'loading' : current.data ? 'ok' : 'error'
 
   const youInTop = data?.entries.some((e) => e.isYou) ?? false
+
+  if (id && LEGACY_IDS[id]) return <Navigate to={`/leaderboard/${LEGACY_IDS[id]}`} replace />
 
   return (
     <div className="leaderboard">

@@ -2,23 +2,23 @@ import type { Game, Emit } from '../engine/Game'
 import type { Game3D } from '../engine/Game3D'
 import type { BoardSize, GameMeta } from '../engine/types'
 import { Snake } from './snake/Snake'
-import { Tetris } from './tetris/Tetris'
+import { Bloques } from './bloques/Bloques'
 import { Game2048 } from './2048/Game2048'
-import { Breakout } from './breakout/Breakout'
-import { Flappy } from './flappy/Flappy'
-import { Invaders } from './invaders/Invaders'
-import { Pong } from './pong/Pong'
+import { Ladrillos } from './ladrillos/Ladrillos'
+import { Aleteo } from './aleteo/Aleteo'
+import { Invasores } from './invasores/Invasores'
+import { Paletas } from './paletas/Paletas'
 import { Memory } from './memory/Memory'
 import { Minesweeper } from './minesweeper/Minesweeper'
 import { TicTacToe } from './tictactoe/TicTacToe'
-import { ConnectFour } from './connect4/ConnectFour'
-import { Simon } from './simon/Simon'
+import { CuatroEnLinea } from './cuatroenlinea/CuatroEnLinea'
+import { Secuencia } from './secuencia/Secuencia'
 import { WhackAMole } from './whack/WhackAMole'
-import { Asteroids } from './asteroids/Asteroids'
+import { Meteoros } from './meteoros/Meteoros'
 import { Dodge } from './dodge/Dodge'
-import { Tron } from './tron/Tron'
+import { Estelas } from './estelas/Estelas'
 import { Jumper } from './jumper/Jumper'
-import { Frogger } from './frogger/Frogger'
+import { Cruce } from './cruce/Cruce'
 import { Defense } from './defense/Defense'
 import { LightsOut } from './lightsout/LightsOut'
 
@@ -60,10 +60,10 @@ export const GAMES: GameEntry[] = [
   // —— Juegos 3D (Three.js / WebGL, carga diferida) ——
   {
     meta: {
-      id: 'crossy3d',
+      id: 'cruce3d',
       name: 'Cruce 3D',
       emoji: '🐔',
-      tagline: 'Crossy Road en 3D: cruza sin que te atropellen',
+      tagline: 'Cruza carreteras y ríos sin que te atropellen',
       controls: 'Flechas / WASD / swipe para saltar',
       help: {
         rules: 'Avanzas casilla a casilla por un mundo 3D infinito de césped, carreteras y ríos. En la carretera te atropellan los autos; en el río tienes que ir saltando sobre los troncos, porque el agua te ahoga.',
@@ -73,14 +73,14 @@ export const GAMES: GameEntry[] = [
       },
     },
     render: '3d',
-    load: () => import('./crossy3d/Crossy3D').then((m) => (emit, _size, canvas) => new m.Crossy3D(emit, canvas)),
+    load: () => import('./cruce3d/Cruce3D').then((m) => (emit, _size, canvas) => new m.Cruce3D(emit, canvas)),
   },
   {
     meta: {
       id: 'tank3d',
       name: 'Tanque 3D',
       emoji: '🛡️',
-      tagline: 'Battlezone: duelo de tanques en primera persona',
+      tagline: 'Duelo de tanques en primera persona',
       controls: '← → girar · ↑ ↓ avanzar · Espacio disparar',
       help: {
         rules: 'Pilotas un tanque en primera persona dentro de una arena con rejilla neón. Tanques enemigos aparecen por los bordes y se acercan para dispararte; tú debes destruirlos antes.',
@@ -97,7 +97,7 @@ export const GAMES: GameEntry[] = [
       id: 'rail3d',
       name: 'Rail Shooter 3D',
       emoji: '🚀',
-      tagline: 'Star Fox: vuela, esquiva y dispara',
+      tagline: 'Vuela, esquiva y dispara',
       controls: 'Flechas / WASD / arrastrar para mover · Espacio disparar',
       help: {
         rules: 'Tu nave avanza sola hacia el fondo. Enemigos (rojos) y asteroides se acercan: dispara a los enemigos para sumar puntos y esquiva los asteroides, que no se destruyen.',
@@ -128,19 +128,19 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'tetris',
-      name: 'Tetris',
+      id: 'bloques',
+      name: 'Bloques',
       emoji: '🧱',
       tagline: 'Encaja las piezas, limpia líneas',
       controls: '← → mover · ↑ rotar · ↓ bajar · Espacio caída · C guardar',
       help: {
         rules: 'Caen piezas de cuatro bloques (tetrominós). Encájalas para formar filas horizontales completas, que desaparecen y suman puntos.',
         howTo: 'Mueve con ← →, rota con ↑ o W, acelera con ↓ y suelta de golpe con Espacio. Guarda una pieza para después con C (o Shift). El panel derecho muestra la pieza siguiente y la guardada; la sombra indica dónde caerá.',
-        win: 'Es infinito y acelera por niveles: cada 10 líneas subes de nivel. Limpiar 4 líneas a la vez (Tetris) da el máximo de puntos.',
+        win: 'Es infinito y acelera por niveles: cada 10 líneas subes de nivel. Limpiar 4 líneas a la vez da el máximo de puntos.',
         lose: 'Pierdes cuando las piezas se apilan hasta arriba y una nueva ya no cabe.',
       },
     },
-    create: (emit, size) => new Tetris(emit, size),
+    create: (emit, size) => new Bloques(emit, size),
   },
   {
     meta: {
@@ -163,8 +163,8 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'breakout',
-      name: 'Breakout',
+      id: 'ladrillos',
+      name: 'Ladrillos',
       emoji: '🧱',
       tagline: 'Rompe todos los ladrillos',
       controls: 'Mouse / ← → mover · Espacio lanzar',
@@ -175,12 +175,12 @@ export const GAMES: GameEntry[] = [
         lose: 'Tienes 3 vidas: pierdes una cada vez que la bola cae por abajo. Sin vidas, fin del juego.',
       },
     },
-    create: (emit, size) => new Breakout(emit, size),
+    create: (emit, size) => new Ladrillos(emit, size),
   },
   {
     meta: {
-      id: 'flappy',
-      name: 'Flappy',
+      id: 'aleteo',
+      name: 'Aleteo',
       emoji: '🐤',
       tagline: 'Un toque, no toques nada',
       controls: 'Espacio / clic / toque para aletear',
@@ -191,12 +191,12 @@ export const GAMES: GameEntry[] = [
         lose: 'Pierdes si chocas con una tubería o caes al suelo.',
       },
     },
-    create: (emit, size) => new Flappy(emit, size),
+    create: (emit, size) => new Aleteo(emit, size),
   },
   {
     meta: {
-      id: 'invaders',
-      name: 'Space Invaders',
+      id: 'invasores',
+      name: 'Invasores',
       emoji: '👾',
       tagline: 'Defiende la galaxia',
       controls: '← → mover · Espacio disparar',
@@ -207,12 +207,12 @@ export const GAMES: GameEntry[] = [
         lose: 'Tienes 3 vidas: pierdes una si te alcanza un disparo. Pierdes también si los invasores llegan a tu altura.',
       },
     },
-    create: (emit, size) => new Invaders(emit, size),
+    create: (emit, size) => new Invasores(emit, size),
   },
   {
     meta: {
-      id: 'pong',
-      name: 'Pong',
+      id: 'paletas',
+      name: 'Paletas',
       emoji: '🏓',
       tagline: 'Duelo de paletas contra la IA',
       controls: 'Mouse / ← → mover la paleta',
@@ -223,7 +223,7 @@ export const GAMES: GameEntry[] = [
         lose: 'Tienes 3 vidas: pierdes una cada vez que la bola pasa tu paleta.',
       },
     },
-    create: (emit, size) => new Pong(emit, size),
+    create: (emit, size) => new Paletas(emit, size),
   },
   {
     meta: {
@@ -278,8 +278,8 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'connect4',
-      name: 'Conecta 4',
+      id: 'cuatroenlinea',
+      name: 'Cuatro en Línea',
       emoji: '🔵',
       tagline: 'Cuatro en línea contra la IA',
       controls: 'Clic en una columna para soltar ficha',
@@ -290,12 +290,12 @@ export const GAMES: GameEntry[] = [
         lose: 'Si la IA conecta 4 antes que tú, se acaba la racha.',
       },
     },
-    create: (emit, size) => new ConnectFour(emit, size),
+    create: (emit, size) => new CuatroEnLinea(emit, size),
   },
   {
     meta: {
-      id: 'simon',
-      name: 'Simon',
+      id: 'secuencia',
+      name: 'Secuencia',
       emoji: '🔴',
       tagline: 'Repite la secuencia de colores',
       controls: 'Clic / toque en los cuadrantes',
@@ -306,7 +306,7 @@ export const GAMES: GameEntry[] = [
         lose: 'Pierdes en cuanto tocas un color fuera de orden.',
       },
     },
-    create: (emit, size) => new Simon(emit, size),
+    create: (emit, size) => new Secuencia(emit, size),
   },
   {
     meta: {
@@ -326,8 +326,8 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'asteroids',
-      name: 'Asteroids',
+      id: 'meteoros',
+      name: 'Meteoros',
       emoji: '🚀',
       tagline: 'Destruye la lluvia de rocas',
       controls: '← → girar · ↑ impulso · Espacio disparar',
@@ -338,7 +338,7 @@ export const GAMES: GameEntry[] = [
         lose: 'Tienes 3 vidas: pierdes una si una roca golpea tu nave.',
       },
     },
-    create: (emit, size) => new Asteroids(emit, size),
+    create: (emit, size) => new Meteoros(emit, size),
   },
   {
     meta: {
@@ -358,8 +358,8 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'tron',
-      name: 'Tron',
+      id: 'estelas',
+      name: 'Estelas',
       emoji: '🟦',
       tagline: 'Duelo de estelas contra la IA',
       controls: 'Flechas / WASD / swipe para girar',
@@ -370,7 +370,7 @@ export const GAMES: GameEntry[] = [
         lose: 'Pierdes en cuanto chocas contra un muro o una estela.',
       },
     },
-    create: (emit, size) => new Tron(emit, size),
+    create: (emit, size) => new Estelas(emit, size),
   },
   {
     meta: {
@@ -390,7 +390,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     meta: {
-      id: 'frogger',
+      id: 'cruce',
       name: 'Cruce',
       emoji: '🐸',
       tagline: 'Cruza esquivando el tráfico',
@@ -402,7 +402,7 @@ export const GAMES: GameEntry[] = [
         lose: 'Tienes 3 vidas: pierdes una si te atropella un auto (vuelves al inicio del cruce).',
       },
     },
-    create: (emit, size) => new Frogger(emit, size),
+    create: (emit, size) => new Cruce(emit, size),
   },
   {
     meta: {

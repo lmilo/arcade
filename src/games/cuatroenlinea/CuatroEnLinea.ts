@@ -14,7 +14,7 @@ const HUD_TOP = 50
 type Mark = 'R' | 'Y' | null
 type Result = 'win' | 'lose' | 'draw' | null
 
-export class ConnectFour extends Game {
+export class CuatroEnLinea extends Game {
   readonly width = PAD * 2 + COLS * CELL
   readonly height = HUD_TOP + PAD + ROWS * CELL
 

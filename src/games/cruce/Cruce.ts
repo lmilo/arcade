@@ -23,7 +23,7 @@ interface Lane {
   cars: number[]
 }
 
-export class Frogger extends Game {
+export class Cruce extends Game {
   readonly width = W
   readonly height = H
 

@@ -84,11 +84,11 @@ function wrapInto(x: number, left: number, width: number): number {
 }
 
 /**
- * Cruce 3D (estilo Crossy Road). Saltas casilla a casilla cruzando carreteras (autos)
+ * Cruce 3D. Saltas casilla a casilla cruzando carreteras (autos)
  * y ríos (troncos): en el río hay que ir sobre un tronco o te ahogas. El score es la
  * distancia (fila máxima alcanzada). Reusa el motor del arcade: emite score/state/gameover.
  */
-export class Crossy3D extends Game3D {
+export class Cruce3D extends Game3D {
   protected camera: THREE.PerspectiveCamera
 
   private readonly colors: Palette

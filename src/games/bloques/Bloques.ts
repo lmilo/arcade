@@ -46,7 +46,7 @@ interface Piece {
   y: number
 }
 
-export class Tetris extends Game {
+export class Bloques extends Game {
   readonly width: number
   readonly height: number
   private readonly boardW: number

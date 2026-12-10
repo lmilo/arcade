@@ -17,7 +17,7 @@ const QUAD_SFX: Sfx[] = ['bounce', 'eat', 'rotate', 'move']
 
 type Phase = 'show' | 'input'
 
-export class Simon extends Game {
+export class Secuencia extends Game {
   readonly width = SIZE
   readonly height = SIZE
 
@@ -164,7 +164,7 @@ export class Simon extends Game {
 
     this.inputIdx++
     if (this.inputIdx === this.seq.length) {
-      // Último acierto: no se ilumina, Simon retoma el mando y muestra la nueva secuencia.
+      // Último acierto: no se ilumina, el juego retoma el mando y muestra la nueva secuencia.
       this.score += 1
       this.emit({ type: 'score', value: this.score })
       this.seq.push(Math.floor(Math.random() * 4))

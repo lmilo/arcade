@@ -25,7 +25,7 @@ interface Cycle {
   dir: Dir
 }
 
-export class Tron extends Game {
+export class Estelas extends Game {
   readonly width = SIZE
   readonly height = SIZE
 

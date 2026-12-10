@@ -81,7 +81,7 @@ const LIGHT: Palette = {
 }
 
 /**
- * Tanque 3D (estilo Battlezone). Arena en primera persona con rejilla neón: giras, avanzas
+ * Tanque 3D. Arena en primera persona con rejilla neón: giras, avanzas
  * y disparas a los tanques enemigos que se acercan. Reusa el motor del arcade (score/state/
  * gameover); las vidas se muestran como pips fijados a la cámara (HUD 3D).
  */

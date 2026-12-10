@@ -34,7 +34,7 @@ interface Bullet {
   life: number
 }
 
-export class Asteroids extends Game {
+export class Meteoros extends Game {
   readonly width = W
   readonly height = H
 

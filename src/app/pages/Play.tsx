@@ -1,4 +1,5 @@
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { LEGACY_IDS } from '../../data/legacyIds'
 import { getGame } from '../../games/registry'
 import { GameHost } from '../components/GameHost'
 import type { Challenge } from '../components/GameHost'
@@ -6,7 +7,12 @@ import type { Challenge } from '../components/GameHost'
 export function Play() {
   const { id } = useParams()
   const [params] = useSearchParams()
+  const location = useLocation()
   const entry = id ? getGame(id) : undefined
+
+  if (id && LEGACY_IDS[id]) {
+    return <Navigate to={`/play/${LEGACY_IDS[id]}${location.search}`} replace />
+  }
 
   if (!entry) {
     return (

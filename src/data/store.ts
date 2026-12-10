@@ -2,6 +2,7 @@ import type { GameStats, Persisted, Profile } from './model'
 import { defaultPersisted, emptyStats, STORE_VERSION } from './model'
 import { evaluateUnlocked, getAchievement } from './achievements'
 import type { Achievement } from './achievements'
+import { LEGACY_IDS } from './legacyIds'
 
 const KEY = 'arcade.save.v1'
 
@@ -89,7 +90,7 @@ function load(): Persisted {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as Persisted
-      if (parsed.version === STORE_VERSION) return parsed
+      if (parsed.version === STORE_VERSION) return migrateLegacyIds(parsed)
     }
   } catch {
     /* corrupto o no disponible: arrancamos limpio */
@@ -98,3 +99,30 @@ function load(): Persisted {
 }
 
 export const store = new LocalStore()
+
+/** Pasa estadísticas y logros guardados con ids viejos (juegos renombrados) a los nuevos. */
+function migrateLegacyIds(data: Persisted): Persisted {
+  for (const [old, next] of Object.entries(LEGACY_IDS)) {
+    const prev = data.stats[old]
+    if (!prev) continue
+    const cur = data.stats[next]
+    data.stats[next] = !cur
+      ? prev
+      : {
+          best: Math.max(cur.best, prev.best),
+          plays: cur.plays + prev.plays,
+          totalScore: cur.totalScore + prev.totalScore,
+          recent: [...cur.recent, ...prev.recent].sort((a, b) => b.at - a.at).slice(0, 8),
+        }
+    delete data.stats[old]
+  }
+  data.achievements = [
+    ...new Set(
+      data.achievements.map((a) => {
+        const old = Object.keys(LEGACY_IDS).find((o) => a.startsWith(`${o}-t`))
+        return old ? `${LEGACY_IDS[old]}${a.slice(old.length)}` : a
+      }),
+    ),
+  ]
+  return data
+}

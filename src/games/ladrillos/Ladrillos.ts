@@ -56,7 +56,7 @@ interface Ball {
   trail: [number, number][]
 }
 
-export class Breakout extends Game {
+export class Ladrillos extends Game {
   readonly width = W
   readonly height = H
 

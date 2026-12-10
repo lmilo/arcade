@@ -31,7 +31,7 @@ interface Enemy {
   alive: boolean
 }
 
-export class Invaders extends Game {
+export class Invasores extends Game {
   readonly width = W
   readonly height = H
 

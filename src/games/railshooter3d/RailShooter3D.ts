@@ -67,7 +67,7 @@ const LIGHT: Palette = {
 }
 
 /**
- * Rail shooter 3D (estilo Star Fox). La nave vuela hacia el fondo sobre un riel; tú la mueves
+ * Rail shooter 3D. La nave vuela hacia el fondo sobre un riel; tú la mueves
  * en el plano y disparas. Enemigos y asteroides se acercan: dispara a los enemigos para sumar
  * y esquiva los asteroides. Reusa el motor del arcade (score/state/gameover); el escudo se
  * muestra como pips fijados a la cámara.
