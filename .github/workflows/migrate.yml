@@ -1,0 +1,47 @@
+name: Migrar Supabase (manual, con aprobación)
+
+# Aplica supabase/migrations/rename_game_ids.sql en producción.
+# Solo se dispara a mano y el job espera la aprobación del environment `production`
+# (configurar "Required reviewers" en Settings > Environments). Nunca corre en push.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    environment: production
+    if: github.ref == 'refs/heads/main'
+    env:
+      # Secreto del repo/environment: URL de conexión de Postgres de Supabase
+      # (preferible el pooler, que funciona sobre IPv4). Nunca se imprime.
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      MIGRATION: supabase/migrations/rename_game_ids.sql
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar que el secreto existe
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "Falta el secreto SUPABASE_DB_URL" >&2
+            exit 1
+          fi
+
+      - name: Estado antes (solo conteos)
+        run: |
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c \
+            "select 'filas con id viejo: ' || count(*) from public.scores where game_id in ('tetris','breakout','flappy','invaders','pong','simon','asteroids','tron','connect4','frogger','crossy3d')"
+
+      - name: Aplicar migración
+        run: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f "$MIGRATION"
+
+      - name: Estado después (debe ser 0)
+        run: |
+          left=$(psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c \
+            "select count(*) from public.scores where game_id in ('tetris','breakout','flappy','invaders','pong','simon','asteroids','tron','connect4','frogger','crossy3d')")
+          echo "filas con id viejo: $left"
+          test "$left" = "0"
