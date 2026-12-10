@@ -86,6 +86,7 @@ a {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -98,6 +99,19 @@ a {
     transform 0.15s ease,
     border-color 0.15s ease,
     box-shadow 0.15s ease;
+}
+
+.card-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
 }
 
 .card:hover {
@@ -189,6 +203,27 @@ a {
 canvas {
   border-radius: 12px;
   box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* Los juegos 3D (WebGL) llenan el tablero sin padding: el canvas se dimensiona al rect del wrap. */
+.canvas-wrap.is-3d {
+  padding: 0;
+}
+
+/* Spinner mientras se carga el chunk de Three.js de un juego 3D. */
+.loading-3d {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #22d3ee;
+  animation: spin-3d 0.8s linear infinite;
+}
+
+@keyframes spin-3d {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Overlay de inicio / game over sobre el tablero */

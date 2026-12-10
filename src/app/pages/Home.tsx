@@ -37,10 +37,12 @@ export function Home() {
       </header>
 
       <div className="grid">
-        {GAMES.map(({ meta }) => {
+        {GAMES.map((entry) => {
+          const { meta } = entry
           const best = store.getBest(meta.id)
           return (
             <Link key={meta.id} to={`/play/${meta.id}`} className="card">
+              {entry.render === '3d' && <span className="card-badge">3D</span>}
               <span className="card-emoji">{meta.emoji}</span>
               <span className="card-name">{meta.name}</span>
               <span className="card-tagline">{meta.tagline}</span>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { GameLoop } from '../../engine/GameLoop'
 import { Input } from '../../engine/Input'
 import { Renderer } from '../../engine/Renderer'
-import type { Game, GameEvent } from '../../engine/Game'
+import type { GameEvent, Playable } from '../../engine/Game'
 import type { BoardSize } from '../../engine/types'
 import type { GameEntry } from '../../games/registry'
 import { audio } from '../../engine/Audio'
@@ -35,7 +35,7 @@ const SIZE_LABELS: Record<BoardSize, string> = {
 export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: Challenge }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
-  const gameRef = useRef<Game | null>(null)
+  const gameRef = useRef<Playable | null>(null)
   const pausedRef = useRef(false)
   const challengeRef = useRef(challenge)
   const beatenRef = useRef(false)
@@ -46,6 +46,9 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
   const [finalScore, setFinalScore] = useState(0)
   const [showHelp, setShowHelp] = useState(false)
   const [muted, setMuted] = useState(audio.muted)
+  // Inicia en true para juegos 3D: el overlay de carga se muestra mientras llega el chunk de three.
+  // (GameHost se remonta por juego —key en Play— así que este valor se recalcula en cada montaje.)
+  const [loading3d, setLoading3d] = useState(entry.render === '3d')
   const [best, setBest] = useState(() => store.getBest(entry.meta.id))
   const [newBest, setNewBest] = useState(false)
   const [won, setWon] = useState(false)
@@ -57,6 +60,10 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
     const canvas = canvasRef.current
     const wrap = wrapRef.current
     if (!canvas || !wrap) return
+
+    // input se crea antes del juego: el constructor del juego emite 'ready',
+    // y el handler emit referencia input.
+    const input = new Input()
 
     const emit = (e: GameEvent) => {
       if (e.type === 'score') {
@@ -91,36 +98,67 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
       }
     }
 
-    // input se crea antes del juego: el constructor del juego emite 'ready',
-    // y el handler emit referencia input.
-    const input = new Input()
-    const game = entry.create(emit, size)
-    gameRef.current = game
-    const renderer = new Renderer(canvas, game.width, game.height)
-    input.attach(wrap, canvas)
-    game.init()
+    let cancelled = false
+    // cleanup arranca como no-op: si se desmonta antes de instanciar el juego 3D
+    // (import dinámico en curso), no hay nada que liberar.
+    let cleanup = () => {}
 
-    const fit = () => {
-      const rect = wrap.getBoundingClientRect()
-      renderer.fit(rect.width, rect.height)
+    // El montaje es async porque los juegos 3D cargan Three.js por import() diferido.
+    // El camino 2D no tiene await, así que corre síncrono dentro de esta misma llamada.
+    const mount = async () => {
+      let game: Playable
+      let fitFn: (w: number, h: number) => void
+      let renderFrame: () => void
+
+      if (entry.render === '3d') {
+        const make = await entry.load()
+        if (cancelled) return // se desmontó durante la carga: abortamos sin crear contexto WebGL
+        const g = make(emit, size, canvas)
+        game = g
+        fitFn = (w, h) => g.resize(w, h)
+        renderFrame = () => g.render()
+        setLoading3d(false)
+      } else {
+        const g = entry.create(emit, size)
+        game = g
+        const renderer = new Renderer(canvas, g.width, g.height)
+        fitFn = (w, h) => renderer.fit(w, h)
+        renderFrame = () => g.render(renderer.ctx)
+      }
+
+      gameRef.current = game
+      input.attach(wrap, canvas)
+      game.init()
+
+      const fit = () => {
+        const rect = wrap.getBoundingClientRect()
+        fitFn(rect.width, rect.height)
+      }
+      fit()
+      window.addEventListener('resize', fit)
+
+      const loop = new GameLoop(
+        (dt) => {
+          if (!pausedRef.current) game.update(dt, input)
+        },
+        renderFrame,
+      )
+      loop.start()
+
+      cleanup = () => {
+        loop.stop()
+        input.detach()
+        game.destroy()
+        gameRef.current = null
+        window.removeEventListener('resize', fit)
+      }
     }
-    fit()
-    window.addEventListener('resize', fit)
 
-    const loop = new GameLoop(
-      (dt) => {
-        if (!pausedRef.current) game.update(dt, input)
-      },
-      () => game.render(renderer.ctx),
-    )
-    loop.start()
+    void mount()
 
     return () => {
-      loop.stop()
-      input.detach()
-      game.destroy()
-      gameRef.current = null
-      window.removeEventListener('resize', fit)
+      cancelled = true
+      cleanup()
     }
   }, [entry, size])
 
@@ -214,11 +252,18 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
       )}
       <div className="stage">
         <div className="board">
-          <div className="canvas-wrap" ref={wrapRef}>
+          <div className={entry.render === '3d' ? 'canvas-wrap is-3d' : 'canvas-wrap'} ref={wrapRef}>
             <canvas ref={canvasRef} />
           </div>
 
-          {phase === 'ready' && (
+          {loading3d && (
+            <div className="overlay">
+              <div className="loading-3d" />
+              <p className="overlay-hint">Cargando 3D…</p>
+            </div>
+          )}
+
+          {phase === 'ready' && !loading3d && (
             <div className="overlay">
               <h2 className="overlay-title">{entry.meta.name}</h2>
               {challenge && (

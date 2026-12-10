@@ -10,11 +10,25 @@ export type GameEvent =
 export type Emit = (e: GameEvent) => void
 
 /**
+ * Ciclo de vida que el GameHost conduce, agnóstico al sustrato de render.
+ * Lo cumplen tanto `Game` (canvas 2D) como `Game3D` (WebGL/Three.js): el shell
+ * solo llama estos métodos, así que ambos mundos comparten el mismo motor de loop,
+ * input y eventos sin que GameHost sepa cómo dibuja cada uno.
+ */
+export interface Playable {
+  init(): void
+  start(): void
+  update(dt: number, input: Input): void
+  reset(): void
+  destroy(): void
+}
+
+/**
  * Contrato común de todos los juegos. El shell instancia el juego, le inyecta un
  * `emit` para reportar score/estado/gameover, y conduce su ciclo de vida vía el GameLoop.
  * Reemplaza al BaseGame de tkinter: misma idea (clase base + launcher) con loop real.
  */
-export abstract class Game {
+export abstract class Game implements Playable {
   protected readonly emit: Emit
 
   abstract readonly width: number

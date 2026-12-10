@@ -30,6 +30,7 @@ export class Input {
   private target: HTMLElement | null = null
   private surface: HTMLElement | null = null
   private pointer: number | null = null
+  private pointer2d: { x: number; y: number } | null = null
 
   /**
    * @param target  elemento que recibe eventos táctiles/puntero (normalmente el wrap).
@@ -85,6 +86,11 @@ export class Input {
     return this.pointer
   }
 
+  /** Posición del puntero normalizada al canvas en ambos ejes (0..1), o null si no hay puntero. */
+  pointerXY(): { x: number; y: number } | null {
+    return this.pointer2d
+  }
+
   nextDir(): Dir | null {
     if (this.locked) return null
     return this.dirQueue.shift() ?? null
@@ -118,6 +124,7 @@ export class Input {
       // El teclado toma el control del movimiento: el puntero deja de mandar
       // hasta que se vuelva a mover el mouse/dedo (evita que el mouse lo "pise").
       this.pointer = null
+      this.pointer2d = null
       e.preventDefault()
     } else if (ACTION_KEYS.has(e.code)) {
       this.actionQueued = true
@@ -156,12 +163,12 @@ export class Input {
   }
 
   private onTouchMove = (e: TouchEvent) => {
-    this.updatePointer(e.touches[0].clientX)
+    this.updatePointer(e.touches[0].clientX, e.touches[0].clientY)
     e.preventDefault()
   }
 
   private onMouseMove = (e: MouseEvent) => {
-    this.updatePointer(e.clientX)
+    this.updatePointer(e.clientX, e.clientY)
   }
 
   private onMouseDown = (e: MouseEvent) => {
@@ -177,11 +184,15 @@ export class Input {
     if (pos) this.secondaryTapQueue.push(pos)
   }
 
-  private updatePointer(clientX: number) {
+  private updatePointer(clientX: number, clientY: number) {
     if (!this.surface) return
     const r = this.surface.getBoundingClientRect()
-    if (r.width === 0) return
+    if (r.width === 0 || r.height === 0) return
     this.pointer = Math.max(0, Math.min(1, (clientX - r.left) / r.width))
+    this.pointer2d = {
+      x: this.pointer,
+      y: Math.max(0, Math.min(1, (clientY - r.top) / r.height)),
+    }
   }
 
   private normPos(clientX: number, clientY: number): { x: number; y: number } | null {
