@@ -5,6 +5,7 @@ import type { BoardSize } from '../../engine/types'
 import { PALETTE } from '../../shared/theme'
 import { audio } from '../../engine/Audio'
 import { Particles } from '../../engine/Particles'
+import { drawHeart, drawMemorySymbol } from '../../engine/glyphs'
 
 const W = 460
 const H = 520
@@ -15,11 +16,8 @@ const MISMATCH_DELAY = 0.7
 const START_ERRORS = 5
 const MAX_ERRORS = 8
 
-// Suficientes símbolos para el tablero más grande (24 parejas).
-const SYMBOLS = [
-  '🍎', '🍋', '🍇', '🍓', '🍒', '🥝', '🍑', '🍍', '🍉', '🍊', '🫐', '🥥',
-  '🍅', '🥕', '🌽', '🍄', '⭐', '🌙', '⚡', '🔥', '💎', '🎈', '🎲', '🚀',
-]
+// Suficientes símbolos para el tablero más grande (24 parejas): índices que dibuja drawMemorySymbol.
+const SYMBOLS = Array.from({ length: 24 }, (_, i) => i)
 
 // Distribución del tablero por nivel (columnas × filas). Se estanca en el último.
 const LAYOUTS: { c: number; r: number }[] = [
@@ -30,7 +28,7 @@ const LAYOUTS: { c: number; r: number }[] = [
 ]
 
 interface Card {
-  symbol: string
+  symbol: number
   matched: boolean
   faceUp: boolean
   flip: number
@@ -124,7 +122,13 @@ export class Memory extends Game {
     ctx.textBaseline = 'middle'
     ctx.fillText(`NIVEL ${this.level}`, 14, HUD_TOP / 2)
     ctx.textAlign = 'right'
-    ctx.fillText('❤'.repeat(this.errors) || '—', W - 14, HUD_TOP / 2)
+    ctx.fillStyle = '#ef4444'
+    for (let i = 0; i < this.errors; i++) {
+      ctx.save()
+      ctx.translate(W - 22 - i * 22, HUD_TOP / 2)
+      drawHeart(ctx, 7)
+      ctx.restore()
+    }
 
     this.cards.forEach((c, i) => {
       const px = this.cardX(i)
@@ -151,11 +155,7 @@ export class Memory extends Game {
         ctx.translate(cx, py + this.cell / 2)
         ctx.scale(scaleX, 1)
         if (showFace) {
-          ctx.font = `${this.cell * 0.5}px system-ui, sans-serif`
-          ctx.fillStyle = '#fff'
-          ctx.textAlign = 'center'
-          ctx.textBaseline = 'middle'
-          ctx.fillText(c.symbol, 0, 2)
+          drawMemorySymbol(ctx, c.symbol, this.cell * 0.3)
         } else {
           ctx.font = `700 ${this.cell * 0.4}px system-ui, sans-serif`
           ctx.fillStyle = 'rgba(255,255,255,0.5)'

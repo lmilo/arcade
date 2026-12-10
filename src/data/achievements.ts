@@ -49,7 +49,7 @@ const GAME_TIERS: GameTier[] = [
 ]
 
 const TIER_NAME = ['Novato', 'Experto', 'Leyenda']
-const TIER_ICON = ['🥉', '🥈', '🥇']
+const TIER_ICON = ['medal', 'medal', 'medal']
 
 const gameRules: Rule[] = GAME_TIERS.flatMap((g) =>
   g.t.map((thr, i) => ({
@@ -62,12 +62,12 @@ const gameRules: Rule[] = GAME_TIERS.flatMap((g) =>
 )
 
 const globalRules: Rule[] = [
-  { id: 'welcome', name: 'Primer cartucho', desc: 'Juega tu primera partida', icon: '🎮', check: (c) => c.totalPlays >= 1 },
-  { id: 'explorer', name: 'Explorador', desc: 'Prueba 10 juegos distintos', icon: '🧭', check: (c) => c.gamesPlayed >= 10 },
-  { id: 'completionist', name: 'Todoterreno', desc: 'Prueba los 20 juegos', icon: '🌈', check: (c) => c.gamesPlayed >= 20 },
-  { id: 'dedicated', name: 'Enganchado', desc: 'Juega 25 partidas en total', icon: '⭐', check: (c) => c.totalPlays >= 25 },
-  { id: 'veteran', name: 'Veterano', desc: 'Juega 100 partidas en total', icon: '🏆', check: (c) => c.totalPlays >= 100 },
-  { id: 'highroller', name: 'Acumulador', desc: 'Suma 25 000 puntos en total', icon: '💎', check: (c) => c.totalScore >= 25000 },
+  { id: 'welcome', name: 'Primer cartucho', desc: 'Juega tu primera partida', icon: 'gamepad', check: (c) => c.totalPlays >= 1 },
+  { id: 'explorer', name: 'Explorador', desc: 'Prueba 10 juegos distintos', icon: 'compass', check: (c) => c.gamesPlayed >= 10 },
+  { id: 'completionist', name: 'Todoterreno', desc: 'Prueba los 20 juegos', icon: 'grid', check: (c) => c.gamesPlayed >= 20 },
+  { id: 'dedicated', name: 'Enganchado', desc: 'Juega 25 partidas en total', icon: 'star', check: (c) => c.totalPlays >= 25 },
+  { id: 'veteran', name: 'Veterano', desc: 'Juega 100 partidas en total', icon: 'trophy', check: (c) => c.totalPlays >= 100 },
+  { id: 'highroller', name: 'Acumulador', desc: 'Suma 25 000 puntos en total', icon: 'gem', check: (c) => c.totalScore >= 25000 },
 ]
 
 const RULES: Rule[] = [...globalRules, ...gameRules]

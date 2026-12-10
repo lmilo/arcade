@@ -1001,3 +1001,59 @@ canvas {
   color: var(--accent2);
   font-weight: 600;
 }
+
+/* Iconos vectoriales (sustituyen a los emojis) */
+.card-emoji,
+.stat-emoji,
+.ach-icon,
+.toast-icon,
+.side-help-icon,
+.profile-chip-avatar,
+.lb-avatar,
+.theme-toggle,
+.play-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.card-emoji {
+  color: var(--accent);
+  height: 48px;
+}
+
+.ach.got .ach-icon,
+.toast-icon {
+  color: var(--accent);
+}
+
+.ach:not(.got) .ach-icon {
+  color: var(--muted);
+}
+
+.avatar-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.lb-rank.r1 {
+  color: #d4a017;
+}
+
+.lb-rank.r2 {
+  color: #94a3b8;
+}
+
+.lb-rank.r3 {
+  color: #b45309;
+}
+
+.help-modal h4,
+.modal-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

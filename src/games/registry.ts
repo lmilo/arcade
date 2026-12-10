@@ -62,7 +62,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'cruce3d',
       name: 'Cruce 3D',
-      emoji: '🐔',
       tagline: 'Cruza carreteras y ríos sin que te atropellen',
       controls: 'Flechas / WASD / swipe para saltar',
       help: {
@@ -79,7 +78,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'tank3d',
       name: 'Tanque 3D',
-      emoji: '🛡️',
       tagline: 'Duelo de tanques en primera persona',
       controls: '← → girar · ↑ ↓ avanzar · Espacio disparar',
       help: {
@@ -96,7 +94,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'rail3d',
       name: 'Rail Shooter 3D',
-      emoji: '🚀',
       tagline: 'Vuela, esquiva y dispara',
       controls: 'Flechas / WASD / arrastrar para mover · Espacio disparar',
       help: {
@@ -113,7 +110,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'snake',
       name: 'Snake',
-      emoji: '🐍',
       tagline: 'Crece sin morder tu cola',
       controls: 'Flechas / WASD / swipe',
       help: {
@@ -130,7 +126,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'bloques',
       name: 'Bloques',
-      emoji: '🧱',
       tagline: 'Encaja las piezas, limpia líneas',
       controls: '← → mover · ↑ rotar · ↓ bajar · Espacio caída · C guardar',
       help: {
@@ -146,7 +141,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: '2048',
       name: '2048',
-      emoji: '🔢',
       tagline: 'Combina hasta llegar a 2048',
       controls: 'Flechas / WASD / swipe',
       help: {
@@ -165,7 +159,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'ladrillos',
       name: 'Ladrillos',
-      emoji: '🧱',
       tagline: 'Rompe todos los ladrillos',
       controls: 'Mouse / ← → mover · Espacio lanzar',
       help: {
@@ -181,7 +174,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'aleteo',
       name: 'Aleteo',
-      emoji: '🐤',
       tagline: 'Un toque, no toques nada',
       controls: 'Espacio / clic / toque para aletear',
       help: {
@@ -197,7 +189,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'invasores',
       name: 'Invasores',
-      emoji: '👾',
       tagline: 'Defiende la galaxia',
       controls: '← → mover · Espacio disparar',
       help: {
@@ -213,7 +204,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'paletas',
       name: 'Paletas',
-      emoji: '🏓',
       tagline: 'Duelo de paletas contra la IA',
       controls: 'Mouse / ← → mover la paleta',
       help: {
@@ -229,14 +219,13 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'memory',
       name: 'Memory',
-      emoji: '🧠',
       tagline: 'Encuentra las parejas, sube de nivel',
       controls: 'Clic / toque para voltear',
       help: {
         rules: 'Voltea dos cartas por turno: si coinciden, se quedan descubiertas. Al limpiar el tablero subes de nivel y el siguiente es más grande (más parejas que recordar).',
         howTo: 'Toca o haz clic en una carta para voltearla. Si las dos no coinciden, vuelven a taparse y gastas un error. Completar un tablero te da puntos extra y recupera un corazón.',
         win: 'No hay final: cada nivel agranda el tablero (4×4 → 4×6 → 6×6 → 6×8). El reto es llegar lo más lejos y con más puntos posible.',
-        lose: 'Empiezas con 5 corazones (❤): pierdes uno por cada pareja fallada. Sin corazones, fin del juego.',
+        lose: 'Empiezas con 5 corazones: pierdes uno por cada pareja fallada. Sin corazones, fin del juego.',
       },
     },
     create: (emit, size) => new Memory(emit, size),
@@ -245,12 +234,11 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'mines',
       name: 'Buscaminas',
-      emoji: '🚩',
       tagline: 'Destapa sin pisar una mina',
       controls: 'Clic izq destapa · clic der marca',
       help: {
         rules: 'El tablero esconde minas. Cada casilla destapada muestra cuántas minas la rodean; con esas pistas deduces dónde NO hay minas.',
-        howTo: 'Clic izquierdo destapa (la primera siempre es segura) y clic derecho pone/quita una bandera. En táctil, activa el modo 🚩 de arriba para marcar. Elige la dificultad antes de empezar.',
+        howTo: 'Clic izquierdo destapa (la primera siempre es segura) y clic derecho pone/quita una bandera. En táctil, activa el modo bandera de arriba para marcar. Elige la dificultad antes de empezar.',
         win: 'Ganas al destapar todas las casillas sin mina; aparece el mensaje de victoria.',
         lose: 'Si destapas una mina, se revelan todas y pierdes.',
       },
@@ -264,7 +252,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'tictactoe',
       name: 'Tic-Tac-Toe',
-      emoji: '❌',
       tagline: 'Tres en raya contra la IA',
       controls: 'Clic / toque para poner tu X',
       help: {
@@ -280,7 +267,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'cuatroenlinea',
       name: 'Cuatro en Línea',
-      emoji: '🔵',
       tagline: 'Cuatro en línea contra la IA',
       controls: 'Clic en una columna para soltar ficha',
       help: {
@@ -296,7 +282,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'secuencia',
       name: 'Secuencia',
-      emoji: '🔴',
       tagline: 'Repite la secuencia de colores',
       controls: 'Clic / toque en los cuadrantes',
       help: {
@@ -312,7 +297,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'whack',
       name: 'Topos',
-      emoji: '🔨',
       tagline: 'Aporrea topos contrarreloj',
       controls: 'Clic / toque sobre el topo',
       help: {
@@ -328,7 +312,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'meteoros',
       name: 'Meteoros',
-      emoji: '🚀',
       tagline: 'Destruye la lluvia de rocas',
       controls: '← → girar · ↑ impulso · Espacio disparar',
       help: {
@@ -344,7 +327,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'dodge',
       name: 'Esquiva',
-      emoji: '🌠',
       tagline: 'Esquiva la lluvia que cae',
       controls: 'Mouse / ← → mover',
       help: {
@@ -360,7 +342,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'estelas',
       name: 'Estelas',
-      emoji: '🟦',
       tagline: 'Duelo de estelas contra la IA',
       controls: 'Flechas / WASD / swipe para girar',
       help: {
@@ -376,7 +357,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'jumper',
       name: 'Saltarín',
-      emoji: '🦘',
       tagline: 'Salta lo más alto que puedas',
       controls: 'Mouse / ← → mover',
       help: {
@@ -392,7 +372,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'cruce',
       name: 'Cruce',
-      emoji: '🐸',
       tagline: 'Cruza esquivando el tráfico',
       controls: 'Flechas / WASD / swipe',
       help: {
@@ -408,7 +387,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'defense',
       name: 'Defensa',
-      emoji: '🛡️',
       tagline: 'Intercepta los misiles',
       controls: 'Clic / toque para explotar ahí',
       help: {
@@ -424,7 +402,6 @@ export const GAMES: GameEntry[] = [
     meta: {
       id: 'lightsout',
       name: 'Apaga Luces',
-      emoji: '💡',
       tagline: 'Apaga todas las luces a tiempo',
       controls: 'Clic / toque para alternar',
       help: {

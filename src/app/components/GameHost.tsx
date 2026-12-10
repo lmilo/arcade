@@ -13,6 +13,7 @@ import { submitScore } from '../../data/leaderboard'
 import { isOnline } from '../../data/supabase'
 import { useSession } from '../useSession'
 import { HelpModal } from './HelpModal'
+import { Icon } from './Icon'
 
 export interface Challenge {
   score: number
@@ -73,7 +74,7 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
           beatenRef.current = true
           setToasts((t) => [
             ...t,
-            { id: 'reto', name: '¡Reto superado!', desc: `Pasaste los ${ch.score} puntos`, icon: '🔥' },
+            { id: 'reto', name: '¡Reto superado!', desc: `Pasaste los ${ch.score} puntos`, icon: 'flame' },
           ])
         }
       } else if (e.type === 'gameover') {
@@ -199,7 +200,7 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
     )}`
     try {
       if (navigator.share) {
-        await navigator.share({ title: '🕹️ Arcade', text: `¿Superas mis ${target} en ${entry.meta.name}?`, url })
+        await navigator.share({ title: 'Pixel Pulse', text: `¿Superas mis ${target} en ${entry.meta.name}?`, url })
         return
       }
     } catch {
@@ -238,7 +239,7 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
       {toasts.length > 0 && (
         <div className="toasts">
           <div key={toasts[0].id} className="toast">
-            <span className="toast-icon">{toasts[0].icon}</span>
+            <span className="toast-icon"><Icon name={toasts[0].icon} size={26} /></span>
             <span className="toast-body">
               <span className="toast-title">¡Logro! {toasts[0].name}</span>
               <span className="toast-desc">{toasts[0].desc}</span>
@@ -283,9 +284,9 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
           {phase === 'over' && (
             <div className="overlay">
               <h2 className="overlay-title" style={won ? { color: '#22c55e' } : undefined}>
-                {won ? '¡Ganaste! 🎉' : 'Game Over'}
+                {won ? '¡Ganaste!' : 'Game Over'}
               </h2>
-              {newBest && <p className="new-best">🎉 ¡Nuevo récord!</p>}
+              {newBest && <p className="new-best">¡Nuevo récord!</p>}
               <p className="final-score">
                 Puntuación: <strong>{finalScore}</strong>
               </p>
@@ -318,19 +319,19 @@ export function GameHost({ entry, challenge }: { entry: GameEntry; challenge?: C
             </div>
           )}
           <button className="side-help" onClick={() => setShowHelp(true)}>
-            <span className="side-help-icon">ℹ️</span>
+            <span className="side-help-icon"><Icon name="info" /></span>
             <span>Cómo jugar</span>
           </button>
           <button className="side-help" onClick={toggleMute}>
-            <span className="side-help-icon">{muted ? '🔇' : '🔊'}</span>
+            <span className="side-help-icon"><Icon name={muted ? 'volume-off' : 'volume'} /></span>
             <span>{muted ? 'Sonido off' : 'Sonido on'}</span>
           </button>
           <Link to={`/leaderboard/${entry.meta.id}`} className="side-help">
-            <span className="side-help-icon">🏆</span>
+            <span className="side-help-icon"><Icon name="trophy" /></span>
             <span>Ranking</span>
           </Link>
           <button className="side-help" onClick={share}>
-            <span className="side-help-icon">{copied ? '✅' : '🔗'}</span>
+            <span className="side-help-icon"><Icon name={copied ? 'check' : 'link'} /></span>
             <span>{copied ? 'Link copiado' : 'Retar a alguien'}</span>
           </button>
         </aside>

@@ -6,6 +6,7 @@ import { PALETTE } from '../../shared/theme'
 import { audio } from '../../engine/Audio'
 import { Particles } from '../../engine/Particles'
 import { Shake } from '../../engine/Camera'
+import { drawBomb, drawFlag } from '../../engine/glyphs'
 
 const PAD = 10
 const HUD_TOP = 46
@@ -117,12 +118,22 @@ export class Minesweeper extends Game {
     ctx.font = '700 13px system-ui, sans-serif'
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText(`🚩 Modo bandera: ${this.flagMode ? 'ON' : 'OFF'}`, PAD + 10, 23)
+    ctx.save()
+    ctx.translate(PAD + 20, 23)
+    drawFlag(ctx, 8)
+    ctx.restore()
+    ctx.fillText(`Modo bandera: ${this.flagMode ? 'ON' : 'OFF'}`, PAD + 36, 23)
 
     const flags = this.cells.filter((c) => c.flagged).length
     ctx.fillStyle = PALETTE.muted
     ctx.textAlign = 'right'
-    ctx.fillText(`💣 ${this.mines - flags}`, this.width - PAD, 23)
+    ctx.fillText(String(this.mines - flags), this.width - PAD - 22, 23)
+    ctx.save()
+    ctx.translate(this.width - PAD - 8, 23)
+    ctx.fillStyle = PALETTE.muted
+    ctx.strokeStyle = PALETTE.muted
+    drawBomb(ctx, 8)
+    ctx.restore()
 
     this.shake.begin(ctx)
     this.cells.forEach((c, i) => {
@@ -138,16 +149,24 @@ export class Minesweeper extends Game {
       const fs = this.cell * 0.45
       if (c.revealed) {
         if (c.mine) {
-          ctx.font = `${this.cell * 0.5}px system-ui`
-          ctx.fillText('💣', x + this.cell / 2, y + this.cell / 2 + 1)
+          ctx.save()
+          ctx.translate(x + this.cell / 2, y + this.cell / 2)
+          ctx.fillStyle = '#ef4444'
+          ctx.strokeStyle = '#ef4444'
+          drawBomb(ctx, this.cell * 0.28)
+          ctx.restore()
         } else if (c.adj > 0) {
           ctx.fillStyle = NUM_COLORS[c.adj]
           ctx.font = `700 ${fs}px system-ui, sans-serif`
           ctx.fillText(String(c.adj), x + this.cell / 2, y + this.cell / 2 + 1)
         }
       } else if (c.flagged) {
-        ctx.font = `${this.cell * 0.45}px system-ui`
-        ctx.fillText('🚩', x + this.cell / 2, y + this.cell / 2 + 1)
+        ctx.save()
+        ctx.translate(x + this.cell / 2, y + this.cell / 2)
+        ctx.fillStyle = PALETTE.warning
+        ctx.strokeStyle = PALETTE.warning
+        drawFlag(ctx, this.cell * 0.26)
+        ctx.restore()
       }
     })
     this.particles.render(ctx)

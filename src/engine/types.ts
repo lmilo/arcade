@@ -12,7 +12,6 @@ export interface GameHelp {
 export interface GameMeta {
   id: string
   name: string
-  emoji: string
   tagline: string
   controls: string
   help: GameHelp

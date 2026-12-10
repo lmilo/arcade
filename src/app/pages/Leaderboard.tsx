@@ -6,8 +6,9 @@ import { fetchLeaderboard } from '../../data/leaderboard'
 import type { Leaderboard as LeaderboardData } from '../../data/leaderboard'
 import { isOnline } from '../../data/supabase'
 import { useSession } from '../useSession'
+import { Avatar, Icon } from '../components/Icon'
 
-const MEDALS = ['🥇', '🥈', '🥉']
+const RANK_CLASS = ['r1', 'r2', 'r3']
 
 export function Leaderboard() {
   const { id } = useParams()
@@ -43,7 +44,7 @@ export function Leaderboard() {
           ← Arcade
         </Link>
         <span className="play-title">
-          🏆 Ranking{entry ? ` · ${entry.meta.name}` : ''}
+          <Icon name="trophy" size={18} /> Ranking{entry ? ` · ${entry.meta.name}` : ''}
         </span>
         {entry && (
           <Link to={`/play/${entry.meta.id}`} className="play-controls lb-play-link">
@@ -74,8 +75,8 @@ export function Leaderboard() {
             <ol className="lb-list">
               {data.entries.map((e, i) => (
                 <li key={i} className={e.isYou ? 'lb-row you' : 'lb-row'}>
-                  <span className="lb-rank">{MEDALS[i] ?? i + 1}</span>
-                  <span className="lb-avatar">{e.avatar}</span>
+                  <span className={`lb-rank ${RANK_CLASS[i] ?? ''}`}>{i + 1}</span>
+                  <span className="lb-avatar"><Avatar value={e.avatar} size={28} /></span>
                   <span className="lb-name">
                     {e.name}
                     {e.isYou && <span className="lb-tag">tú</span>}
@@ -87,7 +88,7 @@ export function Leaderboard() {
             {!youInTop && data.you && data.yourRank && (
               <div className="lb-you-summary">
                 <span className="lb-rank">{data.yourRank}</span>
-                <span className="lb-avatar">{data.you.avatar}</span>
+                <span className="lb-avatar"><Avatar value={data.you.avatar} size={28} /></span>
                 <span className="lb-name">
                   {data.you.name}
                   <span className="lb-tag">tú</span>

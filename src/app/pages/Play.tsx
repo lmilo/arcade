@@ -1,6 +1,7 @@
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { LEGACY_IDS } from '../../data/legacyIds'
 import { getGame } from '../../games/registry'
+import { GameIcon } from '../components/Icon'
 import { GameHost } from '../components/GameHost'
 import type { Challenge } from '../components/GameHost'
 
@@ -38,7 +39,7 @@ export function Play() {
           ← Arcade
         </Link>
         <span className="play-title">
-          {entry.meta.emoji} {entry.meta.name}
+          <GameIcon id={entry.meta.id} size={20} /> {entry.meta.name}
         </span>
         <span className="play-controls">{entry.meta.controls}</span>
       </nav>

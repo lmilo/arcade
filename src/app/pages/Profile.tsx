@@ -8,6 +8,7 @@ import { isOnline } from '../../data/supabase'
 import { signIn, signUp, signOut } from '../../data/auth'
 import { fetchMyProfile, setProfile } from '../../data/leaderboard'
 import { useSession } from '../useSession'
+import { Avatar, GameIcon, Icon } from '../components/Icon'
 
 export function Profile() {
   const { session } = useSession()
@@ -143,7 +144,7 @@ export function Profile() {
           (needsName ? (
             <section className="profile-card">
               <h3 className="section-title">Elige tu identidad (una sola vez)</h3>
-              <div className="profile-avatar">{avatar}</div>
+              <div className="profile-avatar"><Avatar value={avatar} size={56} /></div>
               <input
                 className="name-input"
                 value={name}
@@ -158,7 +159,7 @@ export function Profile() {
                     className={a === avatar ? 'avatar-opt active' : 'avatar-opt'}
                     onClick={() => setAvatar(a)}
                   >
-                    {a}
+                    <Avatar value={a} size={36} />
                   </button>
                 ))}
               </div>
@@ -169,7 +170,7 @@ export function Profile() {
             </section>
           ) : (
             <section className="profile-card">
-              <div className="profile-avatar">{avatar}</div>
+              <div className="profile-avatar"><Avatar value={avatar} size={56} /></div>
               <span className="profile-name-readonly">{name}</span>
             </section>
           ))}
@@ -181,7 +182,7 @@ export function Profile() {
               const s = store.getStats(meta.id)
               return (
                 <div key={meta.id} className="stat-row">
-                  <span className="stat-emoji">{meta.emoji}</span>
+                  <span className="stat-emoji"><GameIcon id={meta.id} size={22} /></span>
                   <span className="stat-name">{meta.name}</span>
                   <span className="stat-best">{s.best}</span>
                   <span className="stat-plays">{s.plays} partidas</span>
@@ -200,7 +201,7 @@ export function Profile() {
               const got = unlocked.has(a.id)
               return (
                 <div key={a.id} className={got ? 'ach got' : 'ach'}>
-                  <span className="ach-icon">{got ? a.icon : '🔒'}</span>
+                  <span className="ach-icon"><Icon name={got ? a.icon : 'lock'} size={30} /></span>
                   <span className="ach-name">{a.name}</span>
                   <span className="ach-desc">{a.desc}</span>
                 </div>
