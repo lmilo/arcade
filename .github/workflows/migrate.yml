@@ -7,6 +7,9 @@ name: Migrar Supabase (manual, con aprobación)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: supabase-migrate
   cancel-in-progress: false
@@ -22,7 +25,7 @@ jobs:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       MIGRATION: supabase/migrations/rename_game_ids.sql
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Comprobar que el secreto existe
         run: |
